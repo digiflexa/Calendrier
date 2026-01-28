@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendrier 2026 - Fêtes d'Indépendance</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 30px;
+        }
+        
+        @media (max-width: 1100px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        header {
+            grid-column: 1 / -1;
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e1e5eb;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+        }
+        
+        .year-nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+            gap: 20px;
+        }
+        
+        .year-nav button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .year-nav button:hover {
+            background-color: #2980b9;
+        }
+        
+        .calendar-section {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .month-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .month-title {
+            font-size: 1.8rem;
+            color: #2c3e50;
+        }
+        
+        .month-nav button {
+            background-color: #ecf0f1;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: bold;
+            color: #2c3e50;
+            transition: background-color 0.3s;
+        }
+        
+        .month-nav button:hover {
+            background-color: #d5dbdb;
+        }
+        
+        .weekdays {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #3498db;
+            text-align: center;
+        }
+        
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+        }
+        
+        .day {
+            height: 90px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            padding: 10px;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            border: 1px solid #eee;
+        }
+        
+        .day:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .day-number {
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        
+        .holiday-event {
+            background-color: #e74c3c;
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 5px;
+            border-radius: 3px;
+            margin-top: 5px;
+            display: inline-block;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+        
+        .independence-event {
+            background-color: #2ecc71;
+            color: white;
+            font-size: 0.7rem;
+            padding: 2px 5px;
+            border-radius: 3px;
+            margin-top: 5px;
+            display: inline-block;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+        
+        .current-day {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .current-day .day-number {
+            color: white;
+        }
+        
+        .weekend {
+            background-color: #f1f8ff;
+        }
+        
+        .sidebar {
+            background-color: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+        
+        .sidebar h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .search-filter {
+            margin-bottom: 25px;
+        }
+        
+        #countryFilter {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .holidays-list {
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        
+        .holiday-month {
+            margin-bottom: 25px;
+        }
+        
+        .month-name {
+            background-color: #3498db;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .holiday-item {
+            padding: 10px 15px;
+            border-left: 3px solid #3498db;
+            margin-bottom: 8px;
+            background-color: #f9f9f9;
+            border-radius: 0 5px 5px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .holiday-item.independence {
+            border-left-color: #2ecc71;
+        }
+        
+        .holiday-date {
+            font-weight: bold;
+            color: #2c3e50;
+            min-width: 40px;
+        }
+        
+        .holiday-country {
+            flex-grow: 1;
+            margin-left: 15px;
+        }
+        
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 3px;
+        }
+        
+        .legend-independence {
+            background-color: #2ecc71;
+        }
+        
+        .legend-holiday {
+            background-color: #e74c3c;
+        }
+        
+        footer {
+            grid-column: 1 / -1;
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e1e5eb;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        .no-results {
+            padding: 20px;
+            text-align: center;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        
+        @media (max-width: 768px) {
+            .days-grid {
+                gap: 4px;
+            }
+            
+            .day {
+                height: 70px;
+                padding: 5px;
+            }
+            
+            .holiday-event, .independence-event {
+                font-size: 0.6rem;
+                padding: 1px 3px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Calendrier 2026</h1>
+            <p class="subtitle">Fêtes d'indépendance à travers le monde</p>
+            <div class="year-nav">
+                <button id="prevYear">← 2025</button>
+                <span id="currentYear" style="font-weight: bold; font-size: 1.2rem;">2026</span>
+                <button id="nextYear">2027 →</button>
+            </div>
+        </header>
+        
+        <main class="calendar-section">
+            <div class="month-header">
+                <h2 class="month-title" id="monthTitle">Janvier 2026</h2>
+                <div class="month-nav">
+                    <button id="prevMonth">←</button>
+                    <button id="nextMonth">→</button>
+                </div>
+            </div>
+            
+            <div class="weekdays">
+                <div>Lun</div>
+                <div>Mar</div>
+                <div>Mer</div>
+                <div>Jeu</div>
+                <div>Ven</div>
+                <div>Sam</div>
+                <div>Dim</div>
+            </div>
+            
+            <div class="days-grid" id="calendarDays">
+                <!-- Les jours seront générés par JavaScript -->
+            </div>
+        </main>
+        
+        <aside class="sidebar">
+            <h2>Fêtes d'Indépendance</h2>
+            
+            <div class="search-filter">
+                <input type="text" id="countryFilter" placeholder="Rechercher un pays...">
+            </div>
+            
+            <div class="holidays-list" id="holidaysList">
+                <!-- La liste des fêtes sera générée par JavaScript -->
+            </div>
+            
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-color legend-independence"></div>
+                    <span>Fête d'indépendance</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color legend-holiday"></div>
+                    <span>Fête nationale / Jour férié</span>
+                </div>
+            </div>
+        </aside>
+        
+        <footer>
+            <p>Calendrier 2026 avec les principales fêtes d'indépendance dans le monde • Les dates peuvent varier selon les sources officielles</p>
+        </footer>
+    </div>
+
+    <script>
+        // Données des fêtes d'indépendance pour 2026
+        const independenceHolidays = {
+            1: [ // Janvier
+                {day: 1, country: "Brunei, Haïti", type: "independence"},
+                {day: 13, country: "Togo", type: "independence"},
+                {day: 22, country: "Ukraine", type: "independence"},
+                {day: 26, country: "Australie", type: "independence"},
+                {day: 31, country: "Nauru", type: "independence"}
+            ],
+            2: [ // Février
+                {day: 4, country: "Sri Lanka", type: "independence"},
+                {day: 6, country: "Nouvelle-Zélande (Waitangi Day)", type: "independence"},
+                {day: 7, country: "Grenade", type: "independence"},
+                {day: 11, country: "Japon", type: "independence"},
+                {day: 16, country: "Lituanie", type: "independence"},
+                {day: 18, country: "Gambie", type: "independence"},
+                {day: 25, country: "Koweït", type: "independence"}
+            ],
+            3: [ // Mars
+                {day: 1, country: "Bosnie-Herzégovine, Corée du Sud", type: "independence"},
+                {day: 3, country: "Bulgarie", type: "independence"},
+                {day: 6, country: "Ghana", type: "independence"},
+                {day: 12, country: "Maurice", type: "independence"},
+                {day: 20, country: "Tunisie", type: "independence"},
+                {day: 21, country: "Namibie", type: "independence"},
+                {day: 25, country: "Grèce", type: "independence"},
+                {day: 26, country: "Bangladesh", type: "independence"}
+            ],
+            4: [ // Avril
+                {day: 4, country: "Sénégal", type: "independence"},
+                {day: 9, country: "Géorgie", type: "independence"}
+            ],
+            5: [ // Mai
+                {day: 14, country: "Paraguay", type: "independence"},
+                {day: 20, country: "Cuba", type: "independence"},
+                {day: 22, country: "Yémen", type: "independence"},
+                {day: 24, country: "Érythrée", type: "independence"},
+                {day: 25, country: "Jordanie", type: "independence"},
+                {day: 28, country: "Azerbaïdjan", type: "independence"}
+            ],
+            6: [ // Juin
+                {day: 2, country: "Italie", type: "independence"},
+                {day: 5, country: "Danemark", type: "independence"},
+                {day: 7, country: "Norvège", type: "independence"},
+                {day: 12, country: "Russie", type: "independence"},
+                {day: 17, country: "Islande", type: "independence"},
+                {day: 25, country: "Mozambique, Slovénie, Croatie", type: "independence"},
+                {day: 26, country: "Madagascar", type: "independence"},
+                {day: 27, country: "Djibouti", type: "independence"},
+                {day: 30, country: "République démocratique du Congo", type: "independence"}
+            ],
+            7: [ // Juillet
+                {day: 1, country: "Canada, Burundi, Rwanda", type: "independence"},
+                {day: 3, country: "Biélorussie", type: "independence"},
+                {day: 4, country: "États-Unis", type: "independence"},
+                {day: 5, country: "Algérie, Cap-Vert, Venezuela", type: "independence"},
+                {day: 6, country: "Malawi, Comores", type: "independence"},
+                {day: 9, country: "Argentine", type: "independence"},
+                {day: 10, country: "Bahamas", type: "independence"},
+                {day: 11, country: "Mongolie", type: "independence"},
+                {day: 14, country: "France", type: "independence"},
+                {day: 20, country: "Colombie", type: "independence"},
+                {day: 21, country: "Belgique", type: "independence"},
+                {day: 26, country: "Liberia, Maldives", type: "independence"},
+                {day: 28, country: "Pérou", type: "independence"}
+            ],
+            8: [ // Août
+                {day: 1, country: "Bénin, Suisse", type: "independence"},
+                {day: 3, country: "Niger", type: "independence"},
+                {day: 5, country: "Burkina Faso", type: "independence"},
+                {day: 6, country: "Bolivie, Jamaïque", type: "independence"},
+                {day: 7, country: "Côte d'Ivoire", type: "independence"},
+                {day: 9, country: "Singapour", type: "independence"},
+                {day: 10, country: "Équateur", type: "independence"},
+                {day: 11, country: "Tchad", type: "independence"},
+                {day: 13, country: "République centrafricaine", type: "independence"},
+                {day: 14, country: "Pakistan", type: "independence"},
+                {day: 15, country: "Inde, République du Congo", type: "independence"},
+                {day: 17, country: "Indonésie", type: "independence"},
+                {day: 19, country: "Afghanistan", type: "independence"},
+                {day: 24, country: "Ukraine", type: "independence"},
+                {day: 25, country: "Uruguay", type: "independence"},
+                {day: 31, country: "Malaisie, Kirghizistan, Trinité-et-Tobago", type: "independence"}
+            ],
+            9: [ // Septembre
+                {day: 1, country: "Ouzbékistan", type: "independence"},
+                {day: 2, country: "Vietnam", type: "independence"},
+                {day: 3, country: "Qatar", type: "independence"},
+                {day: 6, country: "Eswatini", type: "independence"},
+                {day: 7, country: "Brésil", type: "independence"},
+                {day: 8, country: "Macédoine du Nord", type: "independence"},
+                {day: 9, country: "Corée du Nord", type: "independence"},
+                {day: 15, country: "Costa Rica, Guatemala, Honduras, Nicaragua, Salvador", type: "independence"},
+                {day: 16, country: "Mexique, Papouasie-Nouvelle-Guinée", type: "independence"},
+                {day: 18, country: "Chili", type: "independence"},
+                {day: 21, country: "Arménie", type: "independence"},
+                {day: 22, country: "Mali", type: "independence"},
+                {day: 24, country: "Guinée-Bissau", type: "independence"},
+                {day: 30, country: "Botswana", type: "independence"}
+            ],
+            10: [ // Octobre
+                {day: 1, country: "Chypre, Nigeria", type: "independence"},
+                {day: 2, country: "Guinée", type: "independence"},
+                {day: 4, country: "Lesotho", type: "independence"},
+                {day: 9, country: "Ouganda", type: "independence"},
+                {day: 10, country: "Fidji", type: "independence"},
+                {day: 12, country: "Guinée équatoriale, Espagne", type: "independence"},
+                {day: 24, country: "Zambie", type: "independence"},
+                {day: 26, country: "Autriche", type: "independence"},
+                {day: 27, country: "Turkménistan, Saint-Vincent-et-les-Grenadines", type: "independence"},
+                {day: 28, country: "République tchèque", type: "independence"}
+            ],
+            11: [ // Novembre
+                {day: 1, country: "Antigua-et-Barbuda", type: "independence"},
+                {day: 3, country: "Panama, Dominique", type: "independence"},
+                {day: 9, country: "Cambodge", type: "independence"},
+                {day: 11, country: "Angola, Pologne", type: "independence"},
+                {day: 18, country: "Lettonie, Maroc", type: "independence"},
+                {day: 22, country: "Liban", type: "independence"},
+                {day: 25, country: "Suriname", type: "independence"},
+                {day: 28, country: "Albanie", type: "independence"},
+                {day: 30, country: "Barbade", type: "independence"}
+            ],
+            12: [ // Décembre
+                {day: 1, country: "Portugal", type: "independence"},
+                {day: 2, country: "Laos, Émirats arabes unis", type: "independence"},
+                {day: 6, country: "Finlande", type: "independence"},
+                {day: 9, country: "Tanzanie", type: "independence"},
+                {day: 12, country: "Kenya", type: "independence"},
+                {day: 16, country: "Bahreïn, Kazakhstan", type: "independence"},
+                {day: 18, country: "Niger", type: "independence"}
+            ]
+        };
+
+        // Noms des mois en français
+        const monthNames = [
+            "Janvier", "Février", "Mars", "Avril", "Mai", "Juin",
+            "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"
+        ];
+
+        // Variables d'état
+        let currentYear = 2026;
+        let currentMonth = 0; // 0 = janvier, 11 = décembre
+
+        // Initialisation
+        document.addEventListener('DOMContentLoaded', function() {
+            renderCalendar(currentYear, currentMonth);
+            renderHolidaysList(currentYear);
+            setupEventListeners();
+        });
+
+        // Rendre le calendrier pour un mois spécifique
+        function renderCalendar(year, month) {
+            const calendarDays = document.getElementById('calendarDays');
+            const monthTitle = document.getElementById('monthTitle');
+            
+            // Mettre à jour le titre du mois
+            monthTitle.textContent = `${monthNames[month]} ${year}`;
+            
+            // Vider le calendrier
+            calendarDays.innerHTML = '';
+            
+            // Obtenir le premier jour du mois et le nombre de jours dans le mois
+            const firstDay = new Date(year, month, 1);
+            const lastDay = new Date(year, month + 1, 0);
+            const daysInMonth = lastDay.getDate();
+            
+            // Jour de la semaine du premier jour (0 = dimanche, 1 = lundi, etc.)
+            let firstDayIndex = firstDay.getDay();
+            // Ajuster pour que lundi = 0
+            firstDayIndex = firstDayIndex === 0 ? 6 : firstDayIndex - 1;
+            
+            // Ajouter des cases vides pour les jours avant le premier jour du mois
+            for (let i = 0; i < firstDayIndex; i++) {
+                const emptyDay = document.createElement('div');
+                emptyDay.className = 'day empty';
+                calendarDays.appendChild(emptyDay);
+            }
+            
+            // Obtenir les fêtes pour ce mois
+            const monthHolidays = independenceHolidays[month + 1] || [];
+            
+            // Ajouter les jours du mois
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayElement = document.createElement('div');
+                dayElement.className = 'day';
+                
+                // Vérifier si c'est un week-end
+                const dayOfWeek = new Date(year, month, day).getDay();
+                if (dayOfWeek === 0 || dayOfWeek === 6) {
+                    dayElement.classList.add('weekend');
+                }
+                
+                // Vérifier si c'est aujourd'hui (pour 2026, nous utiliserons une date fixe pour la démo)
+                const today = new Date();
+                if (year === today.getFullYear() && month === today.getMonth() && day === today.getDate()) {
+                    dayElement.classList.add('current-day');
+                }
+                
+                // Ajouter le numéro du jour
+                const dayNumber = document.createElement('div');
+                dayNumber.className = 'day-number';
+                dayNumber.textContent = day;
+                dayElement.appendChild(dayNumber);
+                
+                // Vérifier s'il y a des fêtes ce jour-là
+                const dayHolidays = monthHolidays.filter(holiday => holiday.day === day);
+                
+                // Ajouter les fêtes au jour
+                dayHolidays.forEach(holiday => {
+                    const holidayElement = document.createElement('div');
+                    holidayElement.className = holiday.type === 'independence' ? 'independence-event' : 'holiday-event';
+                    holidayElement.textContent = holiday.country.split(',')[0]; // Prendre seulement le premier pays
+                    holidayElement.title = holiday.country; // Info-bulle avec tous les pays
+                    dayElement.appendChild(holidayElement);
+                });
+                
+                calendarDays.appendChild(dayElement);
+            }
+        }
+
+        // Rendre la liste des fêtes
+        function renderHolidaysList(year, filter = '') {
+            const holidaysList = document.getElementById('holidaysList');
+            holidaysList.innerHTML = '';
+            
+            let hasResults = false;
+            const filterLower = filter.toLowerCase();
+            
+            // Parcourir tous les mois
+            for (let month = 1; month <= 12; month++) {
+                const monthHolidays = independenceHolidays[month] || [];
+                
+                // Filtrer les fêtes si un filtre est appliqué
+                const filteredHolidays = monthHolidays.filter(holiday => 
+                    filter === '' || holiday.country.toLowerCase().includes(filterLower)
+                );
+                
+                if (filteredHolidays.length > 0) {
+                    hasResults = true;
+                    
+                    const monthContainer = document.createElement('div');
+                    monthContainer.className = 'holiday-month';
+                    
+                    const monthNameElement = document.createElement('div');
+                    monthNameElement.className = 'month-name';
+                    monthNameElement.textContent = monthNames[month - 1];
+                    monthContainer.appendChild(monthNameElement);
+                    
+                    // Ajouter chaque fête du mois
+                    filteredHolidays.forEach(holiday => {
+                        const holidayItem = document.createElement('div');
+                        holidayItem.className = `holiday-item ${holiday.type}`;
+                        
+                        const holidayDate = document.createElement('div');
+                        holidayDate.className = 'holiday-date';
+                        holidayDate.textContent = holiday.day;
+                        
+                        const holidayCountry = document.createElement('div');
+                        holidayCountry.className = 'holiday-country';
+                        holidayCountry.textContent = holiday.country;
+                        
+                        holidayItem.appendChild(holidayDate);
+                        holidayItem.appendChild(holidayCountry);
+                        monthContainer.appendChild(holidayItem);
+                    });
+                    
+                    holidaysList.appendChild(monthContainer);
+                }
+            }
+            
+            // Afficher un message si aucun résultat
+            if (!hasResults) {
+                const noResults = document.createElement('div');
+                noResults.className = 'no-results';
+                noResults.textContent = 'Aucun pays ne correspond à votre recherche.';
+                holidaysList.appendChild(noResults);
+            }
+        }
+
+        // Configurer les écouteurs d'événements
+        function setupEventListeners() {
+            // Navigation des mois
+            document.getElementById('prevMonth').addEventListener('click', () => {
+                currentMonth--;
+                if (currentMonth < 0) {
+                    currentMonth = 11;
+                    currentYear--;
+                }
+                renderCalendar(currentYear, currentMonth);
+            });
+            
+            document.getElementById('nextMonth').addEventListener('click', () => {
+                currentMonth++;
+                if (currentMonth > 11) {
+                    currentMonth = 0;
+                    currentYear++;
+                }
+                renderCalendar(currentYear, currentMonth);
+            });
+            
+            // Navigation des années (pour la démonstration)
+            document.getElementById('prevYear').addEventListener('click', () => {
+                currentYear--;
+                renderCalendar(currentYear, currentMonth);
+                document.getElementById('currentYear').textContent = currentYear;
+            });
+            
+            document.getElementById('nextYear').addEventListener('click', () => {
+                currentYear++;
+                renderCalendar(currentYear, currentMonth);
+                document.getElementById('currentYear').textContent = currentYear;
+            });
+            
+            // Filtre de recherche
+            document.getElementById('countryFilter').addEventListener('input', (e) => {
+                renderHolidaysList(currentYear, e.target.value);
+            });
+            
+            // Ajouter des raccourcis clavier
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft') {
+                    document.getElementById('prevMonth').click();
+                } else if (e.key === 'ArrowRight') {
+                    document.getElementById('nextMonth').click();
+                }
+            });
+        }
+    </script>
+</body>
+</html>
